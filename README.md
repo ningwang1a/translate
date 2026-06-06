@@ -1,5 +1,5 @@
 # DeepSeek English to Chinese Interpreter
-
+视频演示地址  https://www.bilibili.com/video/BV1w3EJ6GEeV/?vd_source=b4e19cb41578876b2694f2d5664e38ef
 一个 Python 桌面版实时传译示例：
 
 - 麦克风实时录音
