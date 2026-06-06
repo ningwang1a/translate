@@ -1,12 +1,12 @@
-# DeepSeek Chinese to English Interpreter
+# DeepSeek English to Chinese Interpreter
 
-一个 Python 桌面版实时同声传译示例：
+一个 Python 桌面版实时传译示例：
 
 - 麦克风实时录音
-- 本地 `faster-whisper` 中文语音转文字
-- DeepSeek API 中文翻译英文
-- 本地 Windows TTS 朗读英文译文
-- Tkinter GUI 显示原文、译文和麦克风电平
+- 本地 `faster-whisper` 英文语音转文字
+- DeepSeek API 英文翻译中文
+- 本地 Windows TTS 朗读中文译文
+- Tkinter GUI 显示英文原文、中文译文和麦克风电平
 
 ## 安装
 
@@ -16,7 +16,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-如果当前终端里 `python` 不可用，可以用项目里已经创建好的虚拟环境：
+如果当前终端里 `python` 不可用，可以用项目里的虚拟环境：
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -46,7 +46,7 @@ $env:LOCAL_WHISPER_DEVICE="cpu"
 $env:LOCAL_WHISPER_COMPUTE_TYPE="int8"
 $env:DEEPSEEK_MODEL="deepseek-v4-flash"
 $env:TTS_RATE="175"
-$env:SILENCE_THRESHOLD="0.006"
+$env:SILENCE_THRESHOLD="0.003"
 ```
 
-如果电脑配置较好，可以把 `LOCAL_WHISPER_MODEL` 改成 `small`，中文识别通常会更准但更慢。建议戴耳机使用，避免朗读出的英文又被麦克风录进去。
+如果电脑配置较好，可以把 `LOCAL_WHISPER_MODEL` 改成 `small`，英文识别通常会更准但更慢。建议戴耳机使用，避免朗读出的中文又被麦克风录进去。

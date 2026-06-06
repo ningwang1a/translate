@@ -3,10 +3,10 @@ Real-time-ish AI simultaneous interpreter.
 
 Features:
 - Record microphone audio continuously.
-- Detect short Chinese utterances with simple voice activity detection.
+- Detect short English utterances with simple voice activity detection.
 - Transcribe locally with faster-whisper.
-- Translate Chinese to English with DeepSeek API.
-- Speak the translated English with local Windows TTS.
+- Translate English to Chinese with DeepSeek API.
+- Speak the translated Chinese with local Windows TTS.
 - Show source and translation in a small Tkinter GUI.
 
 Run:
@@ -128,7 +128,7 @@ class InterpreterWorker:
             )
 
             with self.stream:
-                self.ui_queue.put(("status", "Listening. Speak Chinese into the microphone."))
+                self.ui_queue.put(("status", "Listening. Speak English into the microphone."))
                 self._process_microphone_audio()
         except Exception as exc:  # GUI apps should surface background errors clearly.
             self.ui_queue.put(("error", f"{type(exc).__name__}: {exc}"))
@@ -190,7 +190,7 @@ class InterpreterWorker:
                 return
 
             self.ui_queue.put(("original", original))
-            self.ui_queue.put(("status", "Translating to English..."))
+            self.ui_queue.put(("status", "Translating to Chinese..."))
             translation = self._translate(original)
             self.ui_queue.put(("translation", translation))
 
@@ -224,11 +224,11 @@ class InterpreterWorker:
         try:
             segments, _ = self.whisper_model.transcribe(
                 path,
-                language="zh",
+                language="en",
                 vad_filter=False,
                 beam_size=1,
                 condition_on_previous_text=False,
-                initial_prompt="以下是普通话中文语音。",
+                initial_prompt="The following is clear spoken English.",
             )
             return "".join(segment.text for segment in segments)
         finally:
@@ -241,8 +241,8 @@ class InterpreterWorker:
                 {
                     "role": "system",
                     "content": (
-                        "Translate Chinese speech transcripts into natural spoken English. "
-                        "Return only the English translation. Preserve names, numbers, and intent. "
+                        "Translate English speech transcripts into natural Simplified Chinese. "
+                        "Return only the Chinese translation. Preserve names, numbers, and intent. "
                         "Do not explain."
                     ),
                 },
@@ -309,7 +309,7 @@ class InterpreterApp(tk.Tk):
         header.grid(row=0, column=0, sticky="ew")
         header.columnconfigure(0, weight=1)
 
-        title = ttk.Label(header, text="DeepSeek Chinese -> English Interpreter", font=("Segoe UI", 16, "bold"))
+        title = ttk.Label(header, text="DeepSeek English -> Chinese Interpreter", font=("Segoe UI", 16, "bold"))
         title.grid(row=0, column=0, sticky="w")
 
         controls = ttk.Frame(header)
@@ -354,13 +354,13 @@ class InterpreterApp(tk.Tk):
         body.columnconfigure(1, weight=1)
         body.rowconfigure(1, weight=1)
 
-        ttk.Label(body, text="Original Chinese", font=("Segoe UI", 11, "bold")).grid(row=0, column=0, sticky="w")
-        ttk.Label(body, text="English Translation", font=("Segoe UI", 11, "bold")).grid(row=0, column=1, sticky="w")
+        ttk.Label(body, text="Original English", font=("Segoe UI", 11, "bold")).grid(row=0, column=0, sticky="w")
+        ttk.Label(body, text="Chinese Translation", font=("Segoe UI", 11, "bold")).grid(row=0, column=1, sticky="w")
 
-        self.original_text = scrolledtext.ScrolledText(body, wrap=tk.WORD, height=18, font=("Microsoft YaHei UI", 11))
+        self.original_text = scrolledtext.ScrolledText(body, wrap=tk.WORD, height=18, font=("Segoe UI", 11))
         self.original_text.grid(row=1, column=0, sticky="nsew", padx=(0, 8), pady=(6, 0))
 
-        self.translation_text = scrolledtext.ScrolledText(body, wrap=tk.WORD, height=18, font=("Segoe UI", 11))
+        self.translation_text = scrolledtext.ScrolledText(body, wrap=tk.WORD, height=18, font=("Microsoft YaHei UI", 11))
         self.translation_text.grid(row=1, column=1, sticky="nsew", padx=(8, 0), pady=(6, 0))
 
         footer = ttk.Frame(self, padding=(16, 0, 16, 14))
